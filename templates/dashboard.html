@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Médico - Análisis de Pacientes</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .container-box {
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-weight: bold;
+            color: #c82333;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Cerrar sesión -->
+<div class="container mt-3">
+    <a href="/logout" class="btn btn-dark btn-sm float-end">Cerrar sesión</a>
+</div>
+
+<div class="container-box">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2> Dashboard Médico — Análisis de Pacientes</h2>
+        <div>
+            <a href="/" class="btn btn-primary"> Inicio</a>
+            <a href="/historial" class="btn btn-secondary"> Historial</a>
+        </div>
+    </div>
+
+    <!-- TARJETAS -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card p-3 text-center">
+                <h5>Total pacientes</h5>
+                <h2>{{ total_pacientes }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 text-center">
+                <h5>Promedio de edad</h5>
+                <h2>{{ promedio_edad }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 text-center">
+                <h5>Casos de alto riesgo</h5>
+                <h2>{{ riesgo_alto }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 text-center">
+                <h5>Casos de bajo riesgo</h5>
+                <h2>{{ riesgo_bajo }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAFICOS -->
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+            <div class="card p-4">
+                <h5 class="text-center">Distribución por Sexo</h5>
+                <canvas id="chartSexo"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card p-4">
+                <h5 class="text-center">Resultados del Modelo</h5>
+                <canvas id="chartResultados"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card p-4">
+                <h5 class="text-center">Distribución de Edades</h5>
+                <canvas id="chartEdades"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card p-4">
+                <h5 class="text-center">Predicciones por Fecha</h5>
+                <canvas id="chartFechas"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+let data = {{ datos|tojson }};
+
+new Chart(document.getElementById('chartSexo'), {
+    type: 'pie',
+    data: {
+        labels: ['Hombres', 'Mujeres'],
+        datasets: [{
+            data: [data.hombres, data.mujeres],
+            backgroundColor: ['#007bff', '#e83e8c']
+        }]
+    }
+});
+
+new Chart(document.getElementById('chartResultados'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Alto riesgo', 'Bajo riesgo'],
+        datasets: [{
+            data: [data.alto_riesgo, data.bajo_riesgo],
+            backgroundColor: ['#dc3545', '#28a745']
+        }]
+    }
+});
+
+new Chart(document.getElementById('chartEdades'), {
+    type: 'bar',
+    data: {
+        labels: data.lista_edades,
+        datasets: [{
+            label: "Edad",
+            data: data.lista_edades,
+            backgroundColor: '#17a2b8'
+        }]
+    }
+});
+
+new Chart(document.getElementById('chartFechas'), {
+    type: 'line',
+    data: {
+        labels: data.fechas,
+        datasets: [{
+            label: "Predicciones",
+            data: data.fechas_contador,
+            borderColor: '#c82333',
+            fill: false
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

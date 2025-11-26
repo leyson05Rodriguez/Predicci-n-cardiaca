@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial de Pacientes</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #eef2f7;
+        }
+
+        .container-box {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #c82333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Cerrar sesión -->
+<div class="container mt-3">
+    <a href="/logout" class="btn btn-dark btn-sm float-end">Cerrar sesión</a>
+</div>
+
+<div class="container-box">
+
+    <h2>Historial de Pacientes</h2>
+
+    <a href="/" class="btn btn-secondary mb-3">← Volver</a>
+
+    <table class="table table-hover table-bordered table-striped">
+        <thead class="table-danger">
+            <tr>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Sexo</th>
+                <th>Resultado</th>
+                <th>Riesgo</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for r in registros %}
+            <tr>
+                <td>{{ r[0] }}</td>
+                <td>{{ r[1] }}</td>
+                <td>{{ r[2] }}</td>
+                <td>{{ r[3] }}</td>
+                <td>{{ r[4] }}</td>
+                <td>{{ r[5] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+</body>
+</html>

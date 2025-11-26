@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Predicción de Enfermedad Cardíaca</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #eef2f7;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .main-container {
+            max-width: 650px;
+            margin: 30px auto;
+        }
+
+        .card {
+            border: none;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #c82333;
+            text-align: center;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .btn-custom {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+        }
+
+        .gauge-container {
+            position: relative;
+            width: 260px;
+            margin: 0 auto;
+        }
+
+        .gauge-value-text {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- BOTÓN CERRAR SESIÓN -->
+<div class="container mt-3">
+    <a href="/logout" class="btn btn-dark btn-sm float-end">Cerrar sesión</a>
+</div>
+
+<div class="main-container">
+    <div class="card">
+
+        {% if prediction %}
+            <div class="alert alert-warning text-center mb-4" 
+                 style="font-size:1.1rem; font-weight:600; border-radius:12px;">
+                {{ prediction }}
+            </div>
+
+            <div class="gauge-container">
+                <canvas id="gaugeChart" width="250" height="250"></canvas>
+                <div id="gaugeValueText" class="gauge-value-text"></div>
+            </div>
+        {% endif %}
+
+        <div class="text-center mb-3">
+            <a href="/historial" class="btn btn-outline-primary"> Ver historial de pacientes</a>
+            <a href="/dashboard" class="btn btn-info"> Dashboard</a>
+        </div>
+
+        <h2>Predicción de Enfermedad Cardíaca</h2>
+
+        <form method="POST" action="/predict">
+
+            <div class="mb-3">
+                <label class="form-label">Nombre completo</label>
+                <input type="text" class="form-control" name="Nombre" placeholder="Ej. Juan Pérez" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Edad</label>
+                <input type="number" class="form-control" name="Edad" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Sexo</label>
+                <select class="form-select" name="Sexo" required>
+                    <option value="1">Hombre</option>
+                    <option value="0">Mujer</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Tipo de Dolor de Pecho</label>
+                <select class="form-select" name="TipoDolorPecho" required>
+                    <option value="0">Angina típica</option>
+                    <option value="1">Angina atípica</option>
+                    <option value="2">No anginoso</option>
+                    <option value="3">Asintomático</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Presión Arterial</label>
+                <input type="number" class="form-control" name="PresionArterial" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Colesterol</label>
+                <input type="number" class="form-control" name="Colesterol" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Azúcar Alta</label>
+                <select class="form-select" name="AzucarAlta" required>
+                    <option value="0">Normal</option>
+                    <option value="1">Alta</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">ECG</label>
+                <select class="form-select" name="ECG" required>
+                    <option value="0">Normal</option>
+                    <option value="1">Anormal</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Frecuencia Máxima</label>
+                <input type="number" class="form-control" name="FrecuenciaMax" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Angina por Ejercicio</label>
+                <select class="form-select" name="AnginaEjercicio" required>
+                    <option value="0">No</option>
+                    <option value="1">Sí</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Depresión ST</label>
+                <input type="number" class="form-control" name="DepST" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Pendiente ST</label>
+                <select class="form-select" name="PendienteST" required>
+                    <option value="0">Descendente</option>
+                    <option value="1">Plana</option>
+                    <option value="2">Ascendente</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Flujo Coronario</label>
+                <select class="form-select" name="FlujoCoronario" required>
+                    <option value="0">Bajo</option>
+                    <option value="1">Normal</option>
+                    <option value="2">Reversable</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-danger btn-custom">Predecir</button>
+        </form>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% if prediction %}
+<script>
+var gaugeValue = {{ riesgo }};
+document.getElementById("gaugeValueText").innerHTML = gaugeValue + "%";
+
+var ctx = document.getElementById('gaugeChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        datasets: [{
+            data: [gaugeValue, 100 - gaugeValue],
+            backgroundColor: [
+                gaugeValue < 40 ? "#28a745" : (gaugeValue < 70 ? "#ffc107" : "#dc3545"),
+                "#e4e4e4"
+            ],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        rotation: -90,
+        circumference: 180,
+        cutout: '70%',
+        plugins: {
+            legend: { display: false },
+            tooltip: { enabled: false }
+        }
+    }
+});
+</script>
+{% endif %}
+
+</body>
+</html>
